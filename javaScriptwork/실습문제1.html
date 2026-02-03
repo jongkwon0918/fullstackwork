@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button onclick="mkTable()">테이블 생성</button>
+    <script>
+        const mkTable = () => {
+            const mkTr = prompt("테이블 행의 갯수는?");
+            const mkTd = prompt("테이블 열의 갯수는?");
+            document.write(`
+            <style>
+                #tableStlye {
+                    border: 1px solid black;
+                }
+                #tableStlye td {
+                    width: 50px;
+                    height: 50px;
+                    border-collapse: collapse;
+                    border: 1px solid black;
+                }
+            </style>
+        `);
+            document.write("<table id='tableStlye'>");
+            for (let i = 0; i < mkTr; i++) {
+                document.write("<tr>");
+                for (let j = 0; j < mkTd; j++) {
+                    document.write("<td>" + j + "</td>");
+                }
+                document.write("</tr>");
+            }
+            document.write("</table>");
+        }
+    </script>
+</body>
+
+</html>

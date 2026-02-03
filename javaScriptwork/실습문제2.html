@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="divColor"></div>
+    <input type="color" id="choiceColor" value="black">
+    <button onclick="changeColor()">변경</button>
+    <style>
+        div#divColor {
+            background-color: black;
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+    <script>
+        const changeColor = () => {
+            //console.log(document.getElementById("choiceColor").value)
+            let colorRgb = document.getElementById("choiceColor").value;
+            document.getElementById("divColor").style.backgroundColor = colorRgb;
+        }
+    </script>
+    <hr>
+    <div id="divSize"></div>
+    <button onclick="changeSize(50)">50x50</button>
+    <button onclick="changeSize(100)">원본(100x100)</button>
+    <button onclick="changeSize(200)">200x200</button>
+    <style>
+        div#divSize {
+            background-color: black;
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+    <script>
+        const changeSize = (pickNum) => {
+            const $div = document.getElementById("divSize").style;
+            $div.width = pickNum + "px";
+            $div.height = pickNum + "px";
+        }
+    </script>
+</body>
+
+</html>

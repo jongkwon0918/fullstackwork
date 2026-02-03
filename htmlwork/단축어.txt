@@ -1,0 +1,9 @@
+http://220.149.145.161:6262/knu/
+https://www.w3schools.com/
+ctrl + 1 = open in default 설치 후 웹 화면 열기
+
+alt + shift + f = 코드 정리
+
+shift + alt + 아래방향키 = 줄복사
+
+ctrl + enter = 줄바꿈

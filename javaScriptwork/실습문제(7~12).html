@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>배열 실습 문제7</h2>
+    <div>
+        <fieldset>
+            <legend>
+                보기
+            </legend>
+            <label id="stringla1">r b</label><br>
+            <label id="stringla2">e v o l</label><br>
+        </fieldset>
+    </div>
+
+    <p id="file-container1" style="border: 1px solid red;">이부분에 정답이 출력될 수 있도록 하세요</p>
+    <button onclick="button_event1()">처리</button>
+
+    <script>
+        const button_event1 = () => {
+            const str1 = document.getElementById("stringla1").innerText;
+            const str2 = document.getElementById("stringla2").innerText;
+
+            const arrstr1 = str1.split(" ").reverse().join("");
+            console.log(arrstr1);
+            const arrstr2 = str2.split(" ").reverse().join("");
+
+            document.getElementById("file-container1").innerHTML = arrstr1 + arrstr2;
+        }
+    </script>
+
+    <h2>배열 실습 문제8</h2>
+    <div>
+        <fieldset>
+            <legend>
+                입력
+            </legend>
+            <input type="text" id="inputStr">
+            <button onclick="button_event2()">입력</button>
+        </fieldset>
+    </div>
+
+    <p id="file-container2" style="border: 1px solid red;">이부분에 정답이 출력될 수 있도록 하세요</p>
+    <button onclick="button_event3()">처리</button>
+
+    <script>
+        const arrStrText = [];
+        const button_event2 = () => {
+            const strText = document.getElementById("inputStr").value;
+            arrStrText.push(strText);
+            console.log(arrStrText);
+        }
+        const button_event3 = () => {
+            document.getElementById("file-container2").innerText = arrStrText.join(",");
+        }
+    </script>
+
+    <h2>배열 실습 문제9</h2>
+    <div>
+        <fieldset>
+            <legend>
+                보기
+            </legend>
+            <label id="strFood">피자 치킨 당근 햄버거 떡볶이</label>
+        </fieldset>
+    </div>
+
+    <input type="text" placeholder="삭제할 음식을 입력하세요" id="delFood">
+    <input type="text" placeholder="추가할 음식을 입력하세요" id="addFood">
+    <p id="file-container3" style="border: 1px solid red;">이부분에 정답이 출력될 수 있도록 하세요</p>
+    <button onclick="button_event4()">처리 및 출력</button>
+
+    <script>
+        const strFoodList = document.getElementById("strFood").innerText;
+        const arrFoodList = strFoodList.split(" ");
+
+        const button_event4 = () => {
+            const delFoodName = document.getElementById("delFood").value;
+            console.log(delFoodName);
+            const delIndex = arrFoodList.indexOf(delFoodName);
+            if (delFoodName != -1) {
+                arrFoodList.splice(delIndex, 1);
+            }
+
+            const addFoodName = document.getElementById("addFood").value;
+            if (!arrFoodList.includes(addFoodName)) {
+                arrFoodList.push(addFoodName);
+            }
+
+            document.getElementById("file-container3").innerText = arrFoodList.join(" ");
+        }
+    </script>
+
+    <h2>실습 문제10</h2>
+    <div>
+        <fieldset id="fieldset1">
+            <legend align="center">
+                검색할 학목을 선택하세요
+            </legend>
+            <div id="div1">
+                <input type="radio" name="category" onclick="showBox('titleDiv')">제목
+                <input type="radio" name="category" onclick="showBox('dateDiv')">날짜
+                <input type="radio" name="category" onclick="showBox('writerDiv')">작성자
+            </div>
+        </fieldset>
+    </div>
+    <hr>
+
+    <div id="titleDiv" class="choiceType">
+        <p>검색할 제목을 입력하세요 :</p><br>
+        <input type="text">
+        <button>검색</button>
+    </div>
+
+    <div id="dateDiv" class="choiceType">
+        <p>검색할 날짜를 입력하세요 :</p><br>
+        <input type="date">
+        <p>-</p>
+        <input type="date">
+        <button>검색</button>
+    </div>
+
+    <div id="writerDiv" class="choiceType">
+        <p>검색할 작성자 아이디를 입력하세요 :</p><br>
+        <input type="text">
+        <button>검색</button>
+    </div>
+
+
+    <script>
+        const showBox = (target) => {
+            document.querySelectorAll(".choiceType").forEach(e => {
+                e.style.display = "none";
+            })
+
+            document.getElementById(target).style.display = "block";
+
+        }
+    </script>
+
+    <style>
+        input[type="radio"] {
+            margin-left: 20px;
+        }
+
+        input[type="radio"]:first-child {
+            margin-left: 0;
+        }
+
+        #fieldset1 {
+            background-color: lightgray;
+            width: 300px;
+            border: 1px solid black;
+        }
+
+        #div1 {
+            text-align: center;
+        }
+
+        .choiceType {
+            display: none;
+            background-color: orange;
+            padding: 15px;
+            width: 400px;
+        }
+
+        .choiceType p,
+        .choiceType input {
+            display: inline-block;
+            margin: 5px;
+        }
+
+        #titleDiv input {
+            width: 300px;
+        }
+    </style>
+
+    <h2>실습 문제11</h2>
+    <div>
+        <fieldset>
+            <legend style="color: red;">
+                출력창
+            </legend>
+            <div id="viewText"></div>
+        </fieldset>
+    </div>
+    <button onclick="inputText()">입력</button>
+    <button onclick="outputText()">출력</button>
+
+    <script>
+        function Member(name, age, address) {
+            this.name = name;
+            this.age = age;
+            this.address = address;
+            this.toString = function () {
+                return `이름 : ${this.name}<br>나이 : ${this.age}세<br>주소 : ${this.address}`;
+            };
+        }
+
+        const inputText = () => {
+            const name = prompt("이름 입력:");
+            const age = prompt("나이 입력:");
+            const address = prompt("주소 입력:");
+
+            member = new Member(name, age, address);
+        };
+
+        const outputText = () => {
+            if (!member) {
+                alert("입력하시오");
+            }
+
+            document.getElementById("viewText").innerHTML = member.toString();
+        }
+    </script>
+
+    <h2>실습 문제12</h2>
+    <div>
+        <table>
+            <tr>
+                <th>이름</th>
+                <th>나이</th>
+                <th>주소</th>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+        <div class="divStyle">
+            <p id="pStyle">학생정보 테이블</p>
+            <button onclick="inOutText()">입력 및 출력</button>
+        </div>
+
+    </div>
+
+
+    <script>
+        function Student(name, age, address) {
+            this.name = name;
+            this.age = age;
+            this.address = address;
+        }
+
+        const inOutText = () => {
+            const $td = document.querySelectorAll("td");
+            const objectArr = [];
+            let tdIndex = 0;
+            for (let i = 0; i <= 2; i++) {
+                const name = prompt((i + 1) + "번째 학생 이름 입력");
+                const age = prompt((i + 1) + "번째 학생 나이 입력");
+                const address = prompt((i + 1) + "번째 학생 주소 입력");
+
+                objectArr.push(new Student(name, age, address));
+
+                Object.values(objectArr[i]).forEach(e => {
+                    $td[tdIndex++].innerText = e;
+                })
+
+            }
+        };
+    </script>
+
+    <style>
+        table {
+            border: 1px solid black;
+            border-collapse: separate;
+            margin: 0 auto;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 32px;
+            width: 100px;
+            height: 30px;
+            text-align: left;
+        }
+
+        th {
+            text-align: center;
+        }
+
+        .divStyle{
+            text-align: center;
+        }
+
+        #pStyle {
+            color: red;
+            font-size: 20px;
+        }
+    </style>
+</body>
+
+</html>

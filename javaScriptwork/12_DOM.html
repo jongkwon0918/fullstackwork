@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>태그 생성하기</h2>
+    <p>
+        document.createEelement("태그명")함수를 이용<br>
+        HTMLElement객체를 생성<br>
+        텍스트노드가 있는 태그를 생성할때 -> TextNode객체를 추가<br>
+        1. document.createTextNode("추가할 문자열");<br>
+        2. 생성된 요소노드.innerText="추가할 문자열";<br>
+    </p>
+    <button onclick="addElement();">태그추가</button>
+    <button onclick="addText()">텍스트태그 추가</button>
+    <div id="target"></div>
+    <script>
+        const addElement = () => {
+            const $h3 = document.createElement("h3");
+            console.log($h3);
+            //텍스트노드 추가하기
+            const text = document.createTextNode("내가 처음 만든 태그");
+            console.log(text);
+            $h3.appendChild(text);
+            console.log($h3);
+            document.getElementById('target').appendChild($h3);
+        }
+
+        const addText=()=>{
+            const $addp = document.createElement("p");
+            const text2 = document.createTextNode("이건 텍스트 노드야");
+            $addp.appendChild(text2);
+            document.getElementById("target").appendChild($addp);
+        }
+    </script>
+    <p>
+        텍스트 노드가 없는 태그는 속성설정으로 태그를 생성<br>
+        1. 속성에 직접접근 -> HTMLElement.속성명="속성값"<br>
+        2. setAttribute("속성명","속성값") 함수 이용<br>
+    </p>
+    <button onclick="addElement2()">태그추가(속성)</button>
+    <div id="target2"></div>
+    <script>
+        const createCheckBox = (data = []) => {
+            if (data.length == 0) {
+                alert("데이터가 있어야 합니다.");
+                throw new Error("매개변수 배열에 값이 없습니다.");
+            }
+            data.forEach(d => {
+                const $input = document.createElement("input");
+                $input.setAttribute("type", "checkbox");
+                $input.setAttribute("name", "hobby");
+                $input.setAttribute("value", d);
+                const $label = document.createElement("label");
+                $label.appendChild($input);
+                const text = document.createTextNode(d);
+                $label.appendChild(text);
+                console.log($label);
+                document.getElementById("target2").appendChild($label);
+            })
+
+        }
+        const addElement2 = () => {
+            createCheckBox(["코딩", "운동", "독서", "요리"]);
+            // const $input=document.createElement("input");
+            // console.log($input);
+            // //속성에 직접접근하기
+            // $input.type="checkbox";
+            // //setAttribute()이용하기
+            // $input.setAttribute("name", "hobby");
+            // $input.setAttribute("value", "코딩");
+            // document.getElementById("target2").appendChild($input);
+        }
+    </script>
+
+    <h3>스타일 적용하기</h3>
+    <p>
+        1.stype속성에 접근해서 수정하기<br>
+        2.클래스속성을 이용해서 설정 **<br>
+    </p>
+    <button onclick="addElement3()">스타일 적용한 태그</button>
+    <div id="target3"></div>
+
+    <style>
+        .myfont {
+            font-size: 30px;
+            font-weight: bolder;
+            text-shadow: 3px 3px 5px red, 5px 5px 5px yellow;
+        }
+    </style>
+    <script>
+        const addElement3 = () => {
+            const $span = document.createElement("span");
+            $span.innerText = "첫번쨰 스타일 적용";
+            // $span.style.color="magenta";
+            // $span.style.backgroundColor="lime";
+            $span.className = "myfont";
+            document.getElementById("target3").appendChild($span);
+        }
+    </script>
+    <!-- 특정 태그와 문구를 작성하고 버튼을 누르면 태그를 만들어주는 기능
+     h1~h6, span, p태그만 가능
+     생성된 태그는 div#target4에 반영
+     
+     이미지 경로를 입력받고 버튼을 누르면 이미지태그를 생성해주는 기능
+     이미지 크기 200/200
+     div#img-container에 반영-->
+
+    <!-- <input type="text" id="tag"> -->
+    <select id="tag">
+        <option value="h3">h3</option>
+    </select>
+    <input type="text" id="content">
+    <button onclick="addElement4()">태그생성</button>
+    <div id="target4"></div>
+
+    <input type="text" id="inputImg">
+    <button onclick="addElement5()">이미지태그생성</button>
+    <div id="target5"></div>
+    <script>
+        // const addElement4 = () => {
+        //     const tag = document.getElementById("tag").value;
+        //     const content = document.getElementById("content").value;
+        //     const tags=["h1","h2","h3","h4","h5","h6","span","p"];
+        //     if (!tags.includes(tag)) {
+        //         alert("적용할 수 없는 태그입니다.")
+        //         return;
+        //     }
+        //     const $newTag=document.createElement(tag);
+        //     $newTag.innerText=content;
+        //     tag.appendChild(content);
+        //     document.getElementById('target4').appendChild($newTag);
+        // }
+
+        const tags = ["h1", "h2", "h3", "h4", "h5", "h6", "span", "p"];
+        window.onload = () => {
+            tags.map(e => {
+                const $option = document.createElement("option");
+                $option.value = e;
+                $option.innerText = e;
+                return $option;
+            }).forEach(e => {
+                document.getElementById("tag").appendChild(e);
+            })
+        }
+        const addElement4 = () => {
+            const tag = document.getElementById("tag").value;
+            const content = document.getElementById("content").value;
+            if (!tags.includes(tag)) {
+                alert("적용할 수 없는 태그입니다.");
+                return;
+            }
+            const $newTag = document.createElement(tag);
+            $newTag.innerText = content;
+            document.getElementById("target4").appendChild($newTag);
+        }
+
+        const addElement5 = () => {
+            const $img = document.createElement("img");
+            const textSrc = document.getElementById("inputImg").value;
+            $img.setAttribute("src", textSrc);
+            $img.setAttribute("width", 200);
+            $img.setAttribute("height", 200);
+            document.getElementById("target5").appendChild($img);
+        }
+    </script>
+
+    <h3>구조가 있는 태그 생성하기</h3>
+    <p>
+        리스트, 테이블
+    </p>
+    <button onclick="createList()">리스트 만들기</button>
+    <button onclick="createTable()">테이블 만들기</button>
+    <div id="target6"></div>
+    <script>
+        const targetList = ["html", "css", "javascript", "jquery", "react.js"];
+
+        const createList = () => {
+
+            const ulist = document.createElement("ul");
+
+            targetList.forEach(e => {
+                const list = document.createElement("li");
+                const textList = document.createTextNode(e);
+                list.appendChild(textList);
+                ulist.appendChild(list);
+            })
+
+            document.getElementById("target6").appendChild(ulist);
+        }
+
+        const createTable = () => {
+            const $table = document.createElement("table");
+            const $header = Object.keys(tableData[0]).reduce(($tr, key) => {
+                const $th = document.createElement("th");
+                $th.innerText = key;
+                $tr.appendChild($th)
+                return $tr;
+            }, document.createElement("tr"));
+            $table.appendChild($header)
+            const $body = tableData.reduce(($temp, member) => {
+                const $row = Object.values(member).reduce(($tr, value) => {
+                    const $td = document.createElement("td");
+                    $td.innerText = value;
+                    $tr.appendChild($td);
+                    return $tr;
+                }, document.createElement("tr"));
+                $temp.appendChild($row);
+                return $temp;
+            }, document.createElement("tbody"));
+            $table.appendChild($body);
+            document.getElementById("target6").appendChild($table);
+        }
+
+        // const createTable = () => {
+        //     const table = document.createElement("table");
+
+        //     tableData.forEach(e => {
+        //         const tableTr = document.createElement("tr");
+
+        //         Object.keys(e).forEach(d => {
+        //             const tableTd = document.createElement("td");
+        //             const tdText = document.createTextNode(e[d]);
+        //             tableTd.appendChild(tdText);
+        //             tableTr.appendChild(tableTd);
+        //         })
+        //         table.appendChild(tableTr);
+        //     })
+        //     document.getElementById("target6").appendChild(table);
+        // }
+
+        class Member {
+            constructor(id, pw, name, age, email, gender, hobby = []) {
+                this.id = id;
+                this.pw = pw;
+                this.name = name;
+                this.email = email;
+                this.gender = gender;
+                this.hobby = hobby;
+            }
+        }
+        const tableData = [
+            new Member("admin", "1234", "관리자", 57, "admin@admin.com", '여', ["관리", "청소"]),
+            new Member("user01", "1111", "유저1", 11, "user01@user01.com", '남', ["코딩", "운동", "독서"]),
+            new Member("user02", "2222", "유저2", 22, "user02@user02.com", '여', ["코딩", "서핑"]),
+            new Member("user03", "3333", "유저3", 33, "user03@user03.com", '남', ["코딩", "축구", "산책"]),
+        ]
+    </script>
+
+    <h3>생성한 태그 원하는 위치에 배치하기</h3>
+    <p>
+        insertAdjacentElement("위치",배치할 태그)함수를 이용<br>
+        위치<br>
+        형제 같은레벨에 배치<br>
+        beforebegin : 지정된 태그의 위쪽에 배치<br>
+        afterend : 지정된 태그의 아래에 배치<br>
+        자식으로 배치<br>
+        beforeend : 지정된 태그의 맨 밑에 자식으로 배치==appendChild<br>
+        afterbegin : 지정된 태그의 맨 위의 자식으로 배치<br>
+    </p>
+    <button onclick="beforebeginTest()">beforebegin</button>
+    <button onclick="afterendTest()">afterend</button>
+    <button onclick="beforeendTest()">beforeend</button>
+    <button onclick="afterbeginTest()">afterbegin</button>
+    <div id="target7">
+        <h1 style="background-color: lime; color: magenta;">기준태그</h1>
+    </div>
+    <br><br><br><br>
+    <style>
+        div#target7 {
+            border: 1px solid red;
+            width: 300px;
+            height: 300px;
+            overflow: auto;
+        }
+    </style>
+
+    <script>
+        let count = 0;
+        const createH4 = () => {
+            const $h4 = document.createElement("h4");
+            $h4.innerText = `새로 추가한 태그 ${count++}`;
+            return $h4;
+        }
+        const beforebeginTest = () => {
+            const $h4 = createH4();
+            const $container = document.getElementById("target7");
+            $container.insertAdjacentElement("beforebegin", $h4);
+        }
+        const afterendTest = () => {
+            const $h4 = createH4();
+            const $container = document.getElementById("target7");
+            $container.insertAdjacentElement("afterend", $h4);
+        }
+        const beforeendTest = () => {
+            const $h4 = createH4();
+            const $container = document.getElementById("target7");
+            $container.insertAdjacentElement("beforeend", $h4);
+        }
+        const afterbeginTest = () => {
+            const $h4 = createH4();
+            const $container = document.getElementById("target7");
+            $container.insertAdjacentElement("afterbegin", $h4);
+        }
+    </script>
+
+    <h3>태그 이동시키기</h3>
+    <p>
+        appendChild(),insertAdjacentElement()
+    </p>
+    <div id="moveTest">
+        <h1>h1태그</h1>
+        <p>p태그</p>
+        <ul>
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li>4</li>
+            <li>5</li>
+            <li>6</li>
+        </ul>
+    </div>
+    <style>
+        div#moveTest {
+            border: 1px solid red;
+            width: 200px;
+            height: 200px;
+            display: flex;
+        }
+    </style>
+    <button onclick="moveElement()">이동하기</button><br><br><br>
+    <script>
+        const moveElement = () => {
+            const $container = document.getElementById("moveTest");
+            const $h1 = document.querySelector("#moveTest>*:first-child");
+            $container.appendChild($h1);
+            // $container.insertAdjacentElement("beforebegin", $h1);
+        }
+    </script>
+
+    <!-- 이미지 3개를 가지고 순환하는 기능 만들기 -->
+    <div id="moveImg">
+        <img src="./images/흰둥이빼고가족여행농담곰.jpeg" alt="">
+        <img src="./images/목욕농담곰.jpeg" alt="">
+        <img src="./images/걸리면죽어농담곰.jpg" alt="">
+    </div>
+    <style>
+        div#moveImg {
+            display: flex;
+        }
+
+        div#moveImg>img {
+            width: 300px;
+            height: 200px;
+        }
+    </style>
+    <script>
+        const timerID = setInterval(() => {
+            const $imgContainer = document.getElementById("moveImg");
+            const $image = document.querySelector("#moveImg>*:first-child");
+            $imgContainer.appendChild($image);
+        }, 1000);
+    </script>
+
+    <h3>태그 식별하기</h3>
+    <div id="remove-container">
+        <p>1</p>
+        <p>2</p>
+        <p>3</p>
+        <p>4</p>
+        <p>5</p>
+    </div>
+    <button onclick="removeTest()">삭제</button>
+    <button onclick="removeAll()">전체 삭제</button>
+    <script>
+        const removeTest = () => {
+            const $parent = document.querySelector("#remove-container");
+            const $p = document.querySelector("#remove-container>p")
+            // $parent.removeChild($p);
+            $p.remove();
+        }
+
+        const removeAll = () => {
+
+        }
+    </script>
+
+    <fieldset>
+        <legend>첨부파일</legend>
+        <div>
+            <button onclick="pushInput()">추가</button>
+            <button onclick="popInput()">삭제</button>
+        </div>
+        <div id="div-container">
+            <input type="file" name="upfile">
+        </div>
+    </fieldset>
+    <!-- 
+    1.추가 버튼을 누르면 input태그가 div에 추가, 삭제 버튼을 누르면 input태그 마지막이 삭제
+    2.추가는 5개까지만 가능, 1개가 남으면 삭제가 불가능하게 설정 -->
+    <script>
+        let cntFile = 1
+        const pushInput = () => {
+            if (cntFile < 5) {
+                const $input = document.createElement("input");
+                $input.setAttribute("type", "file");
+                document.getElementById('div-container').appendChild($input);
+                cntFile++;
+            }
+        };
+
+        const popInput = () => {
+            if (cntFile > 1) {
+                const $divinput = document.querySelector("#div-container>input:last-child");
+                $divinput.remove();
+                cntFile--;
+            }
+        }
+    </script>
+
+    <h3>주변태그 확인하기</h3>
+    <p>
+        children : 직접 연결되어 있는 자식태그들...<br>
+        parentElement : 부모태그를 저장한 속성 <br>
+        previousElementSibling : 같은 레벨의 바로 위에 있는 태그를 저장한 속성<br>
+        naxtElementSibling : 같은 레벨의 바로 아래 있는 태그를 저장한 속성<br>
+    </p>
+    <script>
+        const testElement = document.getElementById("moveTest");
+        console.log(testElement.children);
+        console.log(testElement.parentElement);
+        console.log(testElement.previousElementSibling);
+        console.log(testElement.nextElementSibling);
+        console.log(testElement.className);
+        console.log(testElement.classList);
+    </script>
+
+    <div id="table-container">
+        <table>
+            <tr>
+                <td>1</td>
+                <td>
+                    <button onclick="addRow(event);">클릭</button>
+                </td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>
+                    <button onclick="addRow(event);">클릭</button>
+                </td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>
+                    <button onclick="addRow(event);">클릭</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <script>
+        const addRow = (e) => {
+            const $cur = e.target;
+            const $tr = $cur.parentElement.parentElement;
+            const $newTr = document.createElement("tr");
+            const $row = [1, 2].reduce(($tr, v) => {
+                const $td = document.createElement("td");
+                $td.innerText = v;
+                $tr.appendChild($td);
+                return $tr;
+            }, $newTr);
+            $tr.insertAdjacentElement("afterend", $row);
+        }
+    </script>
+</body>
+
+</html>
